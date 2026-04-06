@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora — Restaurante</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1A1A16;
+    --muted: #6B6B5F;
+    --accent: #C4A882;
+    --light-border: rgba(196,168,130,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 5vw;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; letter-spacing: 0.12em;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--dark); text-decoration: none;
+    border: 1px solid var(--accent);
+    padding: 0.55rem 1.4rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: #fff; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6vw 4vw 6vw 8vw;
+  }
+  .hero-tag {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 0.95rem; line-height: 1.75;
+    color: var(--muted); max-width: 400px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--dark); color: var(--cream);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #2d2d26; }
+  .btn-ghost {
+    font-size: 0.8rem; letter-spacing: 0.08em;
+    color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--dark); }
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+    filter: sepia(10%) contrast(1.05);
+  }
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--cream) 0%, transparent 15%);
+  }
+  .hero-number {
+    position: absolute; bottom: 2.5rem; left: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; font-weight: 300;
+    color: rgba(196,168,130,0.18); line-height: 1;
+    pointer-events: none;
+  }
+
+  /* STATS BAR */
+  .stats {
+    border-top: 1px solid var(--light-border);
+    border-bottom: 1px solid var(--light-border);
+    display: grid; grid-template-columns: repeat(3,1fr);
+  }
+  .stat {
+    padding: 2.5rem 3rem;
+    border-right: 1px solid var(--light-border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300; color: var(--accent);
+  }
+  .stat-label {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.3rem;
+  }
+
+  /* MENU SECTION */
+  .section { padding: 7rem 8vw; }
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300; line-height: 1.1;
+  }
+  .section-title em { font-style: italic; }
+  .section-link {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--light-border);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .section-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+  .menu-card {
+    background: #fff;
+    overflow: hidden; cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .menu-card:hover { transform: translateY(-4px); }
+  .menu-card-img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    display: block;
+    filter: sepia(8%);
+  }
+  .menu-card-body { padding: 1.5rem; }
+  .menu-card-cat {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .menu-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .menu-card-desc {
+    font-size: 0.82rem; line-height: 1.6;
+    color: var(--muted); margin-bottom: 1rem;
+  }
+  .menu-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .menu-card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 300;
+  }
+  .menu-card-tag {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--light-border);
+    color: var(--muted);
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 7rem 8vw;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    display: block;
+    filter: sepia(10%) contrast(1.05);
+  }
+  .about-img-accent {
+    position: absolute; bottom: -2rem; right: -2rem;
+    width: 60%; aspect-ratio: 1;
+    background: var(--accent);
+    opacity: 0.12;
+    z-index: -1;
+  }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 300; font-style: italic;
+    line-height: 1.4; margin-bottom: 2rem;
+    color: var(--dark);
+  }
+  .about-text {
+    font-size: 0.9rem; line-height: 1.8;
+    color: var(--muted); margin-bottom: 2rem;
+  }
+  .chef-tag {
+    display: flex; align-items: center; gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--light-border);
+  }
+  .chef-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--accent); opacity: 0.7;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: #fff;
+    flex-shrink: 0;
+  }
+  .chef-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+  }
+  .chef-role { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* RESERVA */
+  .reserva {
+    background: var(--dark);
+    padding: 6rem 8vw;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .reserva-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 300; color: var(--cream);
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .reserva-title em { font-style: italic; color: var(--accent); }
+  .reserva-desc { font-size: 0.9rem; color: rgba(245,240,232,0.5); line-height: 1.7; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1/-1; }
+  .form-label {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+  }
+  .form-input {
+    background: transparent;
+    border: none; border-bottom: 1px solid rgba(196,168,130,0.3);
+    padding: 0.7rem 0;
+    font-size: 0.9rem; color: var(--cream);
+    outline: none; font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--accent); }
+  .form-input option { background: var(--dark); }
+  .form-submit {
+    margin-top: 1.5rem;
+    background: var(--accent); color: var(--dark);
+    border: none; padding: 1rem 2.5rem;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .form-submit:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(196,168,130,0.12);
+    padding: 3rem 8vw;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; letter-spacing: 0.12em;
+    color: var(--cream);
+  }
+  .footer-info { font-size: 0.8rem; color: rgba(245,240,232,0.35); text-align: center; }
+  .footer-socials { display: flex; gap: 1.5rem; }
+  .footer-socials a {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(245,240,232,0.35); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-socials a:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 55vw; }
+    .hero-left { padding: 3rem 6vw 2rem; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .reserva { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--light-border); }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Aurora</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Cardápio</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#reserva">Reservas</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#reserva" class="nav-cta">Reservar Mesa</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">São Paulo — Desde 2019</p>
+    <h1 class="hero-title">
+      Cozinha que<br>
+      <em>conta histórias</em>
+    </h1>
+    <p class="hero-desc">
+      Ingredientes sazonais, técnicas contemporâneas e um ambiente que convida ao silêncio e à presença. Cada prato é uma narrativa.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Ver Cardápio</a>
+      <a href="#reserva" class="btn-ghost">Fazer Reserva →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img
+      class="hero-img"
+      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80&auto=format&fit=crop"
+      alt="Prato do Aurora Restaurante"
+    />
+    <div class="hero-img-overlay"></div>
+    <div class="hero-number">01</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-number">12</div>
+    <div class="stat-label">Pratos sazonais</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">4.9</div>
+    <div class="stat-label">Avaliação média</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">6+</div>
+    <div class="stat-label">Anos de experiência</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <div class="section-header">
+    <div>
+      <p class="section-tag">Cardápio</p>
+      <h2 class="section-title">Nossas<br><em>especialidades</em></h2>
+    </div>
+    <a href="#" class="section-link">Ver cardápio completo</a>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img class="menu-card-img"
+        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=70&auto=format&fit=crop"
+        alt="Risoto de Cogumelos">
+      <div class="menu-card-body">
+        <p class="menu-card-cat">Principal</p>
+        <h3 class="menu-card-name">Risoto de Cogumelos</h3>
+        <p class="menu-card-desc">Cogumelos selvagens, parmesão curado 24 meses, trufa negra e manteiga de ervas.</p>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">R$ 89</span>
+          <span class="menu-card-tag">Vegetariano</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="menu-card-img"
+        src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=70&auto=format&fit=crop"
+        alt="Salmão Grelhado">
+      <div class="menu-card-body">
+        <p class="menu-card-cat">Principal</p>
+        <h3 class="menu-card-name">Salmão ao Miso</h3>
+        <p class="menu-card-desc">Salmão selado, glaze de miso branco, purê de batata-doce e micro-ervas.</p>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">R$ 105</span>
+          <span class="menu-card-tag">Destaque</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="menu-card-img"
+        src="https://images.unsplash.com/photo-1560180474-e8563fd75bab?w=600&q=70&auto=format&fit=crop"
+        alt="Sobremesa">
+      <div class="menu-card-body">
+        <p class="menu-card-cat">Sobremesa</p>
+        <h3 class="menu-card-name">Tarte Tatin</h3>
+        <p class="menu-card-desc">Maçã caramelada, massa folhada artesanal, sorvete de baunilha e flor de sal.</p>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">R$ 42</span>
+          <span class="menu-card-tag">Clássico</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="about-img-wrap">
+    <img class="about-img"
+      src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=75&auto=format&fit=crop"
+      alt="Chef do Aurora">
+    <div class="about-img-accent"></div>
+  </div>
+  <div>
+    <p class="section-tag">Nossa história</p>
+    <blockquote class="about-quote">
+      "Cozinhar é o ato mais generoso que conheço."
+    </blockquote>
+    <p class="about-text">
+      O Aurora nasceu de uma vontade simples: reunir pessoas ao redor de uma mesa e fazer com que cada refeição seja inesquecível. Trabalhamos com produtores locais, respeitamos a sazonalidade dos ingredientes e acreditamos que a simplicidade é a forma mais sofisticada de cozinhar.
+    </p>
+    <p class="about-text">
+      Nosso cardápio muda a cada estação. Não por tendência, mas por respeito ao que a natureza tem de melhor a oferecer em cada momento do ano.
+    </p>
+    <div class="chef-tag">
+      <div class="chef-avatar">MF</div>
+      <div>
+        <p class="chef-name">Marina Fonseca</p>
+        <p class="chef-role">Chef executiva · 15 anos de experiência</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="reserva" id="reserva">
+  <div>
+    <p class="section-tag" style="color:var(--accent)">Reservas</p>
+    <h2 class="reserva-title">Reserve<br>sua <em>mesa</em></h2>
+    <p class="reserva-desc">Atendemos de terça a domingo, das 12h às 15h e das 19h às 23h. Para grupos acima de 8 pessoas, entre em contato diretamente.</p>
+  </div>
+  <div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Nome</label>
+        <input class="form-input" type="text" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Telefone</label>
+        <input class="form-input" type="tel" placeholder="(11) 99999-9999">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Data</label>
+        <input class="form-input" type="date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Horário</label>
+        <select class="form-input">
+          <option value="">Selecionar</option>
+          <option>12h00</option>
+          <option>13h00</option>
+          <option>19h00</option>
+          <option>20h00</option>
+          <option>21h00</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Número de pessoas</label>
+        <select class="form-input">
+          <option>1 pessoa</option>
+          <option>2 pessoas</option>
+          <option>3–4 pessoas</option>
+          <option>5–8 pessoas</option>
+        </select>
+      </div>
+    </div>
+    <button class="form-submit">Confirmar Reserva</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contato">
+  <div class="footer-logo">Aurora</div>
+  <div class="footer-info">
+    Rua das Palmeiras, 142 — Vila Madalena, São Paulo<br>
+    contato@aurora.com.br · (11) 3456-7890
+  </div>
+  <div class="footer-socials">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">TripAdvisor</a>
+  </div>
+</footer>
+
+</body>
+</html>
